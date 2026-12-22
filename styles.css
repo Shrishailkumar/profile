@@ -402,20 +402,57 @@
 }
 
 /* Subtle floating movement for highlighted cards */
-@keyframes antiGravityFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+
+/* =====================================
+   STABLE CARD INTERACTIONS
+===================================== */
+
+.about-panel,
+.skill-card,
+.work-card,
+.education-row {
+  position: relative;
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease;
+  transform: none;
 }
 
+/* No movement on hover */
 .about-panel:hover,
 .skill-card:hover,
-.work-card:hover {
-  animation: antiGravityFloat 2.5s ease-in-out infinite;
+.work-card:hover,
+.education-row:hover {
+  transform: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+  border-color: var(--line);
 }
+
+/* Click selection */
+.about-panel.card-selected,
+.skill-card.card-selected,
+.work-card.card-selected,
+.education-row.card-selected {
+  border: 1px solid var(--cyan) !important;
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.2),
+    0 0 15px rgba(101,229,219,.12);
+  transform: none;
+}
+
+/* Smooth scroll reveal */
+.scroll-stagger > * {
+  transition:
+    opacity .7s ease,
+    transform .7s cubic-bezier(.16,1,.3,1);
+  will-change: opacity, transform;
+}
+
+.scroll-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
@@ -826,3 +863,40 @@ html[data-theme="bright"] .hero::before {
     transition: none;
   }
 }
+
+
+/* Card interaction - border changes ONLY on click */
+
+.about-panel,
+.skill-card,
+.work-card,
+.education-row {
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+/* Hover: elevation only, no border colour change */
+
+.about-panel:hover,
+.skill-card:hover,
+.work-card:hover,
+.education-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.20);
+}
+
+/* Click: selected card border highlight */
+
+.about-panel.card-selected,
+.skill-card.card-selected,
+.work-card.card-selected,
+.education-row.card-selected {
+  border: 1px solid var(--cyan) !important;
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 32px rgba(0,0,0,.22),
+    0 0 18px rgba(101,229,219,.12);
+}
+
