@@ -83,6 +83,47 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(element);
   });
 
+/* =====================================
+   CLICK-TO-ELEVATE CARD INTERACTION
+===================================== */
+
+const interactiveCards = document.querySelectorAll(
+  ".about-panel, .skill-card, .work-card, .education-row"
+);
+
+interactiveCards.forEach(card => {
+
+  card.setAttribute("tabindex", "0");
+
+  card.addEventListener("click", () => {
+
+    const wasSelected = card.classList.contains("card-selected");
+
+    // Remove previous selected card
+    interactiveCards.forEach(item => {
+      item.classList.remove("card-selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    // Toggle current card
+    if (!wasSelected) {
+      card.classList.add("card-selected");
+      card.setAttribute("aria-pressed", "true");
+    }
+
+  });
+
+  card.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      card.click();
+    }
+
+  });
+
+});
+
 });
 
 
@@ -414,6 +455,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+  });
+
+});
+
+
+
+/* Card selection - click only */
+
+const interactiveCards = document.querySelectorAll(
+  ".about-panel, .skill-card, .work-card, .education-row"
+);
+
+interactiveCards.forEach(card => {
+
+  card.setAttribute("tabindex", "0");
+
+  card.addEventListener("click", () => {
+
+    const wasSelected = card.classList.contains("card-selected");
+
+    interactiveCards.forEach(item => {
+      item.classList.remove("card-selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    if (!wasSelected) {
+      card.classList.add("card-selected");
+      card.setAttribute("aria-pressed", "true");
+    }
+
+  });
+
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      card.click();
+    }
   });
 
 });
