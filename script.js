@@ -495,3 +495,61 @@ interactiveCards.forEach(card => {
   });
 
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const metrics = document.querySelector(".metrics");
+
+  if (!metrics) return;
+
+  const counters = metrics.querySelectorAll(".count-up");
+  let animationFrame;
+
+  function animateCounter(counter) {
+    const target = Number(counter.dataset.target);
+    const suffix = counter.dataset.suffix || "";
+    const duration = 1600;
+    const startTime = performance.now();
+
+    function updateCounter(currentTime) {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+
+      // Smooth ease-out animation
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const currentValue = Math.floor(target * easedProgress);
+
+      counter.textContent = currentValue + suffix;
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(updateCounter);
+      } else {
+        counter.textContent = target + suffix;
+      }
+    }
+
+    animationFrame = requestAnimationFrame(updateCounter);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          counters.forEach((counter) => {
+            counter.textContent = "0";
+            animateCounter(counter);
+          });
+        } else {
+          // Reset when section leaves viewport
+          cancelAnimationFrame(animationFrame);
+          counters.forEach((counter) => {
+            counter.textContent = "0";
+          });
+        }
+      });
+    },
+    {
+      threshold: 0.4
+    }
+  );
+
+  observer.observe(metrics);
+});
